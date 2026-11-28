@@ -5,7 +5,9 @@
         ./hardware-configuration.nix
         ./network.nix
         ../../modules/networking/wireguard.nix
+        ../../modules/services/caddy.nix
         ../../modules/services/fail2ban.nix
+        ../../modules/services/grafana.nix
         ../../modules/services/loki.nix
         ../../modules/services/prometheus.nix
     ];
