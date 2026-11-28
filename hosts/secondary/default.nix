@@ -4,6 +4,7 @@
         ./disk.nix
         ./hardware-configuration.nix
         ./network.nix
+        ../../modules/services/fail2ban.nix
     ];
 
     networking.hostName = "secondary";

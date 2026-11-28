@@ -5,6 +5,10 @@ let
     ];
 in
 {
+    sops.secrets.eepy_password_hash = {
+        neededForUsers = true;
+    };
+
     users.mutableUsers = false;
 
     users.users.eepy = {
