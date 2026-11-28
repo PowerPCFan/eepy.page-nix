@@ -1,0 +1,16 @@
+keys:
+  - &admin age184gxe86uyzjz5kzjqpe464fe26425rdx08rd8mjtywqq0tcwddysj9zf59
+  - &secondary age1d38yhptzt7kagjqkatr9cd6y6gum9hd8mkpkmlehl8gluxm843ksd48wjc
+
+creation_rules:
+  - path_regex: secrets/common\.yaml$
+    key_groups:
+      - age:
+          - *admin
+          - *secondary
+
+  - path_regex: secrets/secondary\.yaml$
+    key_groups:
+      - age:
+          - *admin
+          - *secondary

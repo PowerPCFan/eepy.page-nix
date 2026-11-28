@@ -1,0 +1,14 @@
+{ ... }:
+{
+    services.openssh = {
+        enable = true;
+        settings = {
+            PermitRootLogin = "no";
+            PubkeyAuthentication = true;
+            PasswordAuthentication = false;
+            KbdInteractiveAuthentication = false;
+            PermitEmptyPasswords = false;
+            X11Forwarding = false;
+        };
+    };
+}
