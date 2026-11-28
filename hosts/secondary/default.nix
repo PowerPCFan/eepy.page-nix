@@ -4,10 +4,25 @@
         ./disk.nix
         ./hardware-configuration.nix
         ./network.nix
+        ../../modules/networking/wireguard.nix
         ../../modules/services/fail2ban.nix
+        ../../modules/services/loki.nix
+        ../../modules/services/prometheus.nix
     ];
 
     networking.hostName = "secondary";
+
+    networking.wireguard.interfaces.wg0 = {
+        ips = [ "10.100.0.2/24" ];
+        peers = [
+            {
+                publicKey = "3JEV1rcQj0RoK+V06jcA3s2i/mxaJ6W7QQ88e9ZDMBw=";
+                allowedIPs = [ "10.100.0.1/32" ];
+                endpoint = "159.195.16.172:51820";
+                persistentKeepalive = 25;
+            }
+        ];
+    };
 
     boot.loader.grub = {
         enable = true;
