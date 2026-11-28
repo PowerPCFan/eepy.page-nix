@@ -13,7 +13,7 @@
 
         [Init]
         abuseipdb_category = 18,22
-        abuseipdb_comment = fail2ban: Abusive activity detected
+        abuseipdb_comment = fail2ban(${config.networking.hostName}): Abusive activity detected
     '';
 
     services.fail2ban = {
@@ -46,7 +46,7 @@
                     bantime = "12h";
                     action = lib.mkForce ''
                         %(action_)s
-                                abuseipdb-sops[abuseipdb_category="18,22", abuseipdb_comment="fail2ban: Repeated SSH brute force attack detected"]'';
+                                abuseipdb-sops[abuseipdb_category="18,22", abuseipdb_comment="fail2ban(${config.networking.hostName}): Repeated SSH brute force attack detected"]'';
                 };
             };
 
