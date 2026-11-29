@@ -1,0 +1,121 @@
+{ ... }:
+{
+    services.gatus = {
+        enable = true;
+        settings = {
+            web = {
+                address = "127.0.0.1";
+                port = 3001;
+            };
+
+            storage = {
+                type = "sqlite";
+                path = "/var/lib/gatus/data.db";
+            };
+
+            ui = {
+                title = "eepy.page status";
+                header = "eepy.page";
+                logo = "https://www.eepy.page/favicon.png";
+                link = "https://www.eepy.page";
+                favicon.default = "https://www.eepy.page/favicon.png";
+                description = "Status page for eepy.page services";
+                dashboard-subheading = "This page shows the status of most of eepy.page's core services and infrastructure. This instance is running on our Germany VPS, so expect response times for US-based services (API, NS1, Weblate) to be 100-300ms higher than usual.";
+            };
+
+            metrics = true;
+
+            endpoints = [
+                {
+                    name = "Frontend";
+                    group = "Core";
+                    url = "https://www.eepy.page";
+                    interval = "1m";
+                    conditions = [
+                        "[STATUS] == 200"
+                        "[CERTIFICATE_EXPIRATION] > 72h"
+                    ];
+                }
+                {
+                    name = "Backend (API)";
+                    group = "Core";
+                    url = "https://api.eepy.page/status";
+                    interval = "1m";
+                    conditions = [
+                        "[STATUS] == 200"
+                        "[CERTIFICATE_EXPIRATION] > 72h"
+                        "[RESPONSE_TIME] < 1000"
+                    ];
+                }
+                {
+                    name = "NS1 (Virginia) - Domain Resolution";
+                    group = "Core";
+                    url = "159.195.16.172";
+                    interval = "1m";
+                    dns = {
+                        query-name = "testing.eepy.page";
+                        query-type = "A";
+                    };
+                    conditions = [
+                        "[DNS_RCODE] == NOERROR"
+                        "[BODY] == 192.0.2.0"
+                        "[RESPONSE_TIME] < 300"
+                    ];
+                }
+                {
+                    name = "NS2 (Nuremberg) - Domain Resolution";
+                    group = "Core";
+                    url = "ns2.eepy.page";
+                    interval = "1m";
+                    dns = {
+                        query-name = "testing.eepy.page";
+                        query-type = "A";
+                    };
+                    conditions = [
+                        "[DNS_RCODE] == NOERROR"
+                        "[BODY] == 192.0.2.0"
+                        "[RESPONSE_TIME] < 100"
+                    ];
+                }
+                {
+                    name = "Admin Panel";
+                    group = "Services";
+                    url = "https://panel.eepy.page";
+                    interval = "1m";
+                    conditions = [
+                        "[STATUS] == 200"
+                        "[CERTIFICATE_EXPIRATION] > 72h"
+                    ];
+                }
+                {
+                    name = "Weblate";
+                    group = "Services";
+                    url = "https://weblate.eepy.page";
+                    interval = "1m";
+                    conditions = [
+                        "[STATUS] == 200"
+                        "[CERTIFICATE_EXPIRATION] > 72h"
+                    ];
+                }
+                {
+                    name = "Docs";
+                    group = "Services";
+                    url = "https://docs.eepy.page";
+                    interval = "1m";
+                    conditions = [
+                        "[STATUS] == 200"
+                        "[CERTIFICATE_EXPIRATION] > 72h"
+                    ];
+                }
+            ];
+        };
+    };
+
+    systemd.services.gatus.serviceConfig = {
+        StateDirectory = "gatus";
+    };
+
+    services.caddy.virtualHosts."status.eepy.page".extraConfig = ''
+        reverse_proxy 127.0.0.1:3001
+    '';
+}

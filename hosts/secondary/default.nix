@@ -8,11 +8,11 @@
         ../../modules/services/alloy.nix
         ../../modules/services/caddy.nix
         ../../modules/services/fail2ban.nix
+        ../../modules/services/gatus.nix
         ../../modules/services/grafana.nix
         ../../modules/services/loki.nix
         ../../modules/services/node-exporter.nix
         ../../modules/services/prometheus.nix
-        ../../modules/services/uptime-kuma.nix
     ];
 
     networking.hostName = "secondary";
