@@ -19,6 +19,7 @@
                 dashboard-heading = "eepy.page status";
                 description = "Status page for eepy.page services";
                 dashboard-subheading = "This page shows the status of most of eepy.page's core services and infrastructure. This instance is running on our Germany VPS, so expect response times for US-based services (API, NS1, Weblate, Admin Panel) to be 100-300ms higher than usual.";
+                default-sort-by = "group";
                 logo = "https://www.eepy.page/favicon.svg";
                 logo-link = "https://www.eepy.page";
                 favicon = {
@@ -133,6 +134,16 @@
                         "[CERTIFICATE_EXPIRATION] > 72h"
                         "[RESPONSE_TIME] < 500"
                         "[BODY].database == ok"
+                    ];
+                }
+                {
+                    name = "[Third-Party] Resend (Backend email service)";
+                    group = "External Dependencies";
+                    url = "https://resend-status.com/api/v1/summary";
+                    interval = "10m";
+                    conditions = [
+                        "[STATUS] == 200"
+                        "len([BODY].ongoing_incidents) == 0"
                     ];
                 }
             ];
