@@ -9,6 +9,7 @@
         ../../modules/services/fail2ban.nix
         ../../modules/services/grafana.nix
         ../../modules/services/loki.nix
+        ../../modules/services/node-exporter.nix
         ../../modules/services/prometheus.nix
     ];
 

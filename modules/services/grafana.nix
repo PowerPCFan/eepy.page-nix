@@ -60,6 +60,15 @@
                     url = "http://127.0.0.1:3100";
                 }
             ];
+
+            dashboards.settings.providers = [
+                {
+                    name = "default";
+                    type = "file";
+                    disableDeletion = true;
+                    options.path = ./grafana-dashboards;
+                }
+            ];
         };
     };
 

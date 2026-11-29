@@ -16,13 +16,28 @@
                     { targets = [ "127.0.0.1:9090" ]; }
                 ];
             }
-            # Uncomment once node_exporter is running on primary over WireGuard:
-            # {
-            #     job_name = "primary-node";
-            #     static_configs = [
-            #         { targets = [ "10.100.0.1:9100" ]; }
-            #     ];
-            # }
+            {
+                job_name = "node";
+                static_configs = [
+                    {
+                        targets = [ "127.0.0.1:9100" ];
+                        labels = { host = "secondary"; };
+                    }
+                    {
+                        targets = [ "10.100.0.1:9100" ];
+                        labels = { host = "primary"; };
+                    }
+                ];
+            }
+            {
+                job_name = "postgres";
+                static_configs = [
+                    {
+                        targets = [ "10.100.0.1:9187" ];
+                        labels = { host = "primary"; };
+                    }
+                ];
+            }
         ];
     };
 }
