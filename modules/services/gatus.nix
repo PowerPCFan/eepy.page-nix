@@ -15,12 +15,27 @@
 
             ui = {
                 title = "eepy.page status";
-                header = "eepy.page";
-                logo = "https://www.eepy.page/favicon.png";
-                link = "https://www.eepy.page";
-                favicon.default = "https://www.eepy.page/favicon.png";
+                header = "eepy.page status";
+                dashboard-heading = "eepy.page status";
                 description = "Status page for eepy.page services";
                 dashboard-subheading = "This page shows the status of most of eepy.page's core services and infrastructure. This instance is running on our Germany VPS, so expect response times for US-based services (API, NS1, Weblate, Admin Panel) to be 100-300ms higher than usual.";
+                logo = "https://www.eepy.page/favicon.svg";
+                logo-link = "https://www.eepy.page";
+                favicon = {
+                    default = "https://www.eepy.page/favicon.ico";
+                    size16x16 = "https://www.eepy.page/favicon.png";
+                    size32x32 = "https://www.eepy.page/favicon.png";
+                };
+                buttons = [
+                    {
+                        name = "eepy.page";
+                        link = "https://www.eepy.page";
+                    }
+                    {
+                        name = "Support";
+                        link = "https://www.eepy.page/support";
+                    }
+                ];
             };
 
             metrics = true;
