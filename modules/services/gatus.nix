@@ -20,7 +20,7 @@
                 link = "https://www.eepy.page";
                 favicon.default = "https://www.eepy.page/favicon.png";
                 description = "Status page for eepy.page services";
-                dashboard-subheading = "This page shows the status of most of eepy.page's core services and infrastructure. This instance is running on our Germany VPS, so expect response times for US-based services (API, NS1, Weblate) to be 100-300ms higher than usual.";
+                dashboard-subheading = "This page shows the status of most of eepy.page's core services and infrastructure. This instance is running on our Germany VPS, so expect response times for US-based services (API, NS1, Weblate, Admin Panel) to be 100-300ms higher than usual.";
             };
 
             metrics = true;
@@ -48,9 +48,9 @@
                     ];
                 }
                 {
-                    name = "NS1 (Virginia) - Domain Resolution";
+                    name = "🇺🇸 NS1 - Domain Resolution";
                     group = "Core";
-                    url = "159.195.16.172";
+                    url = "ns1.eepy.page";
                     interval = "1m";
                     dns = {
                         query-name = "testing.eepy.page";
@@ -59,11 +59,11 @@
                     conditions = [
                         "[DNS_RCODE] == NOERROR"
                         "[BODY] == 192.0.2.0"
-                        "[RESPONSE_TIME] < 300"
+                        "[RESPONSE_TIME] < 400"
                     ];
                 }
                 {
-                    name = "NS2 (Nuremberg) - Domain Resolution";
+                    name = "🇩🇪 NS2 - Domain Resolution";
                     group = "Core";
                     url = "ns2.eepy.page";
                     interval = "1m";
@@ -74,17 +74,18 @@
                     conditions = [
                         "[DNS_RCODE] == NOERROR"
                         "[BODY] == 192.0.2.0"
-                        "[RESPONSE_TIME] < 100"
+                        "[RESPONSE_TIME] < 200"
                     ];
                 }
                 {
                     name = "Admin Panel";
                     group = "Services";
-                    url = "https://panel.eepy.page";
+                    url = "https://panel.eepy.page/up";
                     interval = "1m";
                     conditions = [
                         "[STATUS] == 200"
                         "[CERTIFICATE_EXPIRATION] > 72h"
+                        "[BODY] == pat(*Application up*)"
                     ];
                 }
                 {
@@ -105,6 +106,18 @@
                     conditions = [
                         "[STATUS] == 200"
                         "[CERTIFICATE_EXPIRATION] > 72h"
+                    ];
+                }
+                {
+                    name = "Grafana";
+                    group = "Services";
+                    url = "https://grafana.eepy.page/api/health";
+                    interval = "1m";
+                    conditions = [
+                        "[STATUS] == 200"
+                        "[CERTIFICATE_EXPIRATION] > 72h"
+                        "[RESPONSE_TIME] < 500"
+                        "[BODY].database == ok"
                     ];
                 }
             ];
