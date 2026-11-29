@@ -12,6 +12,7 @@
         ../../modules/services/loki.nix
         ../../modules/services/node-exporter.nix
         ../../modules/services/prometheus.nix
+        ../../modules/services/uptime-kuma.nix
     ];
 
     networking.hostName = "secondary";
