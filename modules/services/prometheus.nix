@@ -38,6 +38,26 @@
                     }
                 ];
             }
+            {
+                job_name = "pdns";
+                metrics_path = "/metrics/pdns";
+                static_configs = [
+                    {
+                        targets = [ "10.100.0.1:9199" ];
+                        labels = { host = "primary"; };
+                    }
+                ];
+            }
+            {
+                job_name = "caddy";
+                metrics_path = "/metrics/caddy";
+                static_configs = [
+                    {
+                        targets = [ "10.100.0.1:9199" ];
+                        labels = { host = "primary"; };
+                    }
+                ];
+            }
         ];
     };
 }
