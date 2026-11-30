@@ -1,8 +1,34 @@
-{ ... }:
+{ config, hostname, ... }:
+let
+    discordAlert = [
+        { type = "discord"; }
+    ];
+in
 {
+    sops.secrets.discord_alert_webhook = {
+        sopsFile = ../../secrets/${hostname}.yaml;
+    };
+
+    sops.templates."gatus.env" = {
+        content = ''
+            DISCORD_ALERT_WEBHOOK=${config.sops.placeholder.discord_alert_webhook}
+        '';
+    };
+
     services.gatus = {
         enable = true;
+        environmentFile = config.sops.templates."gatus.env".path;
         settings = {
+            alerting.discord = {
+                webhook-url = "\${DISCORD_ALERT_WEBHOOK}";
+                default-alert = {
+                    enabled = true;
+                    failure-threshold = 3;
+                    success-threshold = 2;
+                    send-on-resolved = true;
+                };
+            };
+
             web = {
                 address = "127.0.0.1";
                 port = 3001;
@@ -47,6 +73,7 @@
                     group = "Core";
                     url = "https://www.eepy.page";
                     interval = "1m";
+                    alerts = discordAlert;
                     conditions = [
                         "[STATUS] == 200"
                         "[CERTIFICATE_EXPIRATION] > 72h"
@@ -57,6 +84,7 @@
                     group = "Core";
                     url = "https://api.eepy.page/status";
                     interval = "1m";
+                    alerts = discordAlert;
                     conditions = [
                         "[STATUS] == 200"
                         "[CERTIFICATE_EXPIRATION] > 72h"
@@ -68,6 +96,7 @@
                     group = "Core";
                     url = "ns1.eepy.page";
                     interval = "1m";
+                    alerts = discordAlert;
                     dns = {
                         query-name = "testing.eepy.page";
                         query-type = "A";
@@ -83,6 +112,7 @@
                     group = "Core";
                     url = "ns2.eepy.page";
                     interval = "1m";
+                    alerts = discordAlert;
                     dns = {
                         query-name = "testing.eepy.page";
                         query-type = "A";
@@ -98,6 +128,7 @@
                     group = "Services";
                     url = "https://panel.eepy.page/up";
                     interval = "1m";
+                    alerts = discordAlert;
                     conditions = [
                         "[STATUS] == 200"
                         "[CERTIFICATE_EXPIRATION] > 72h"
@@ -109,6 +140,7 @@
                     group = "Services";
                     url = "https://weblate.eepy.page";
                     interval = "1m";
+                    alerts = discordAlert;
                     conditions = [
                         "[STATUS] == 200"
                         "[CERTIFICATE_EXPIRATION] > 72h"
@@ -119,6 +151,7 @@
                     group = "Services";
                     url = "https://docs.eepy.page";
                     interval = "1m";
+                    alerts = discordAlert;
                     conditions = [
                         "[STATUS] == 200"
                         "[CERTIFICATE_EXPIRATION] > 72h"
@@ -129,6 +162,7 @@
                     group = "Services";
                     url = "https://grafana.eepy.page/api/health";
                     interval = "1m";
+                    alerts = discordAlert;
                     conditions = [
                         "[STATUS] == 200"
                         "[CERTIFICATE_EXPIRATION] > 72h"
@@ -155,6 +189,7 @@
     };
 
     services.caddy.virtualHosts."status.eepy.page".extraConfig = ''
+        log
         reverse_proxy 127.0.0.1:3001
     '';
 }

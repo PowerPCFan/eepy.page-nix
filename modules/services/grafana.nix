@@ -12,6 +12,20 @@
         mode = "0400";
     };
 
+    sops.secrets.discord_alert_webhook = {
+        sopsFile = ../../secrets/${hostname}.yaml;
+    };
+
+    sops.templates."grafana-alerts.env" = {
+        content = ''
+            DISCORD_ALERT_WEBHOOK=${config.sops.placeholder.discord_alert_webhook}
+        '';
+    };
+
+    systemd.services.grafana.serviceConfig = {
+        EnvironmentFile = config.sops.templates."grafana-alerts.env".path;
+    };
+
     services.grafana = {
         enable = true;
 
