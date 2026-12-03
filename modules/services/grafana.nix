@@ -168,7 +168,7 @@
                                             relativeTimeRange = { from = 300; to = 0; };
                                             datasourceUid = "prometheus";
                                             model = {
-                                                expr = "node_systemd_unit_state{name=~\"eepy-page-backend\\.service|postgresql\\.service|pdns\\.service|caddy\\.service|fail2ban\\.service\",state=\"active\"} == 0";
+                                                expr = ''node_systemd_unit_state{name=~`eepy-page-backend\.service|postgresql\.service|pdns\.service|caddy\.service|fail2ban\.service`,state="active"} == 0'';
                                                 instant = true;
                                                 refId = "A";
                                             };

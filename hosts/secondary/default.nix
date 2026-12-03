@@ -12,6 +12,7 @@
         ../../modules/services/grafana.nix
         ../../modules/services/loki.nix
         ../../modules/services/node-exporter.nix
+        ../../modules/services/powerdns.nix
         ../../modules/services/prometheus.nix
     ];
 

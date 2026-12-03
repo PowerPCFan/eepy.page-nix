@@ -49,6 +49,15 @@
                 ];
             }
             {
+                job_name = "pdns-secondary";
+                static_configs = [
+                    {
+                        targets = [ "127.0.0.1:8081" ];
+                        labels = { host = "secondary"; };
+                    }
+                ];
+            }
+            {
                 job_name = "caddy";
                 metrics_path = "/metrics/caddy";
                 static_configs = [

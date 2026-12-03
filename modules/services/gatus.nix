@@ -94,7 +94,7 @@ in
                 {
                     name = "🇺🇸 NS1 - Domain Resolution";
                     group = "Core";
-                    url = "ns1.eepy.page";
+                    url = "159.195.16.172";
                     interval = "1m";
                     alerts = discordAlert;
                     dns = {
@@ -110,7 +110,7 @@ in
                 {
                     name = "🇩🇪 NS2 - Domain Resolution";
                     group = "Core";
-                    url = "ns2.eepy.page";
+                    url = "62.83.150.160";
                     interval = "1m";
                     alerts = discordAlert;
                     dns = {

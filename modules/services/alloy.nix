@@ -18,7 +18,7 @@
 
             rule {
                 source_labels = ["__journal__systemd_unit"]
-                regex = "(sshd|fail2ban|caddy|grafana|prometheus|loki)\\.service"
+                regex = "(sshd|fail2ban|caddy|grafana|prometheus|loki|pdns)\\.service"
                 action = "keep"
             }
 
